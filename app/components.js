@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { files, slug } from "./icons";
 import { useLang, loc } from "./i18n";
 import { calm } from "./motion";
+import { details } from "./details";
 import { categories, projects, experience, education, skills } from "./data";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -74,46 +75,36 @@ export function Skills() {
   );
 }
 
-/* ---------- Projets : couvertures dessinées (aucune capture nécessaire) ---------- */
+/* ---------- Projets : visuel, explication (details.js) et technologies ---------- */
 const catIcon = { WordPress: "WordPress", "Web development": "Laravel", Applications: "Flutter", "Big Data": "Python" };
 const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
 
-const EXTS = ["jpg", "webp", "png", "jpeg"];
-
-function Card({ p }) {
-  const { t } = useLang();
-  const [e, setE] = useState(0);
-  const ref = useRef(null);
-  // si l'image a échoué avant l'hydratation, on passe à l'extension suivante
-  useEffect(() => {
-    const im = ref.current;
-    if (im && im.complete && im.naturalWidth === 0) setE((x) => x + 1);
-  }, [e]);
-  const host = new URL(p.url).hostname.replace("www.", "");
+function Card({ p, n }) {
+  const { t, lang } = useLang();
+  const d = details[p.name];
+  const type = d?.type[lang] ?? d?.type.en;
   const code = /github|kaggle/.test(p.url);
   return (
     <a className="pc" href={p.url} target="_blank" rel="noopener noreferrer">
       <div className="cover" style={{ "--ang": `${110 + (hash(p.name) % 80)}deg` }}>
-        <span className="bar"><i /><i /><i /><em>{host}</em></span>
         <span className="ci"><Icon name={catIcon[p.cat]} size={44} /></span>
-{p.image && (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={`${base}${p.image}`}
-    alt={`Capture d’écran du projet ${p.name}`}
-    loading="lazy"
-    onError={(event) => {
-      event.currentTarget.style.display = "none";
-    }}
-  />
-)}
-
+        {p.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`${base}${p.image}`}
+            alt={type ? `${p.name} – ${type}` : p.name}
+            loading="lazy"
+            onError={(event) => {
+              event.currentTarget.style.display = "none";
+            }}
+          />
+        )}
       </div>
       <div className="meta">
-        <div className="mt">
-          <span className="n">{p.name}</span>
-          <span className="c">{t.cats[p.cat]}</span>
-        </div>
+        <p className="pt"><b>{String(n).padStart(2, "0")}</b><span className="c">{t.cats[p.cat]}</span>{type && <span>{type}</span>}</p>
+        <h3 className="n" dir="auto">{p.name}</h3>
+        {d && <p className="pd">{d.text[lang] ?? d.text.en}</p>}
+        {d && <ul className="ps" dir="ltr">{d.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
         <span className="go">{code ? t.code : t.visit} ↗</span>
       </div>
     </a>
@@ -145,7 +136,7 @@ export function Work() {
           <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{t.cats[c]}</button>
         ))}
       </div>
-      <div className="pgrid">{list.map((p) => <Card key={p.name} p={p} />)}</div>
+      <div className="pgrid">{list.map((p, i) => <Card key={p.name} p={p} n={i + 1} />)}</div>
     </div>
   );
 }
@@ -205,7 +196,7 @@ export function Marquee({ names }) {
   const ref = useRef(null);
   useEffect(() => {
     if (calm()) return;
-    const tw = gsap.to(ref.current, { xPercent: -50, duration: 36, ease: "none", repeat: -1 });
+    const tw = gsap.to(ref.current, { xPercent: -50, duration: names.length * 2.25, ease: "none", repeat: -1 });
     const wrap = ref.current.parentElement;
     const slow = () => gsap.to(tw, { timeScale: 0.2, duration: 0.4 });
     const fast = () => gsap.to(tw, { timeScale: 1, duration: 0.4 });
