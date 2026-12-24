@@ -45,7 +45,10 @@ export function Avatar() {
   return (
     <img
       className="avatar"
-      src={`${base}/images/photo_profil.png`}
+      src={`${base}/images/photo_profil.webp`}
+      width={900}
+      height={1125}
+      fetchPriority="high"
       alt="Portrait of Nourhane Bendjeddou"
       onError={() => setOk(false)}
     />
