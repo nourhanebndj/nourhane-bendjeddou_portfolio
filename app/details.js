@@ -73,15 +73,6 @@ export const details = {
       ar: "متجر إلكتروني لعلامة أزياء نسائية: فساتين وكورسيهات وأطقم وإكسسوارات. تصميم ناعم وأنيق يبرز المجموعات وعرض اليوم والتخفيضات.",
     },
   },
-  "Nemora Dynamics": {
-    stack: ["WordPress", "Elementor", "TranslatePress"],
-    type: { en: "Consulting firm", fr: "Cabinet de conseil", ar: "مكتب استشارات" },
-    text: {
-      en: "Bilingual website for a strategy and development consulting firm. A sober navy and gold design presents its approach, its services and answers to common questions.",
-      fr: "Site bilingue d'un cabinet de conseil en stratégie et développement. Un design sobre, bleu nuit et doré, présente son approche, ses services et les réponses aux questions fréquentes.",
-      ar: "موقع ثنائي اللغة لمكتب استشارات في الاستراتيجية والتطوير. تصميم رصين بالأزرق الداكن والذهبي يعرض منهجه وخدماته وإجابات عن الأسئلة الشائعة.",
-    },
-  },
   "Endgame Dynamics": {
     stack: ["WordPress", "Elementor", "TranslatePress"],
     type: { en: "B2B auto parts", fr: "Pièces auto B2B", ar: "قطع غيار للشركات" },
@@ -109,15 +100,6 @@ export const details = {
       ar: "موقع لجمعية تدعم حصول النساء على التعليم. يشرح رسالتها ويتيح الانضمام إليها أو التبرع، مرة واحدة أو شهريًا، بالمبلغ الذي يختاره الزائر.",
     },
   },
-  KeyLux: {
-    stack: ["WordPress", "WooCommerce"],
-    type: { en: "E-commerce", fr: "E-commerce", ar: "متجر إلكتروني" },
-    text: {
-      en: "Online store for software: antivirus, VPN, office and PDF tools. Clear categories, a prominent search bar and a wishlist help customers find the right product quickly.",
-      fr: "Boutique en ligne de logiciels : antivirus, VPN, bureautique et outils PDF. Des catégories claires, une recherche bien visible et une liste d'envies aident à trouver vite le bon produit.",
-      ar: "متجر إلكتروني للبرمجيات: مضادات الفيروسات وVPN وبرامج المكتب وأدوات PDF. فئات واضحة وشريط بحث بارز وقائمة أمنيات تساعد على إيجاد المنتج المناسب بسرعة.",
-    },
-  },
   "Luxury Makeup": {
     stack: ["WordPress", "WooCommerce", "Elementor", "Astra"],
     type: { en: "Beauty store", fr: "Boutique beauté", ar: "متجر تجميل" },
@@ -125,15 +107,6 @@ export const details = {
       en: "Online beauty store selling makeup, perfume, skincare and gift sets. It highlights new arrivals and promotions, with delivery across Algeria and cash on delivery.",
       fr: "Boutique de beauté en ligne : maquillage, parfums, soins et coffrets. Elle met en avant les nouveautés et les promotions, avec livraison partout en Algérie et paiement à la livraison.",
       ar: "متجر تجميل إلكتروني: مكياج وعطور وعناية بالبشرة وعلب هدايا. يبرز المنتجات الجديدة والتخفيضات، مع التوصيل إلى كل أنحاء الجزائر والدفع عند الاستلام.",
-    },
-  },
-  BelfortDzair: {
-    stack: ["WordPress", "WooCommerce", "Elementor", "WoodMart"],
-    type: { en: "E-commerce", fr: "E-commerce", ar: "متجر إلكتروني" },
-    text: {
-      en: "Online store for mobile phone spare parts and accessories in Algeria. The menu sorts products by brand, and the mobile version keeps search, cart and account within reach.",
-      fr: "Boutique en ligne de pièces détachées et d'accessoires pour téléphones en Algérie. Le menu classe les produits par marque, et la version mobile garde recherche, panier et compte à portée de main.",
-      ar: "متجر إلكتروني لقطع غيار الهواتف ولواحقها في الجزائر. ترتّب القائمة المنتجات حسب العلامة، وتُبقي نسخة الهاتف البحث والسلة والحساب في متناول اليد.",
     },
   },
   "Codevia Agency": {
