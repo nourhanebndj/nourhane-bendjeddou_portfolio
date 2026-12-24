@@ -4,12 +4,12 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { files, slug } from "./icons";
 import { useLang, loc } from "./i18n";
+import { calm } from "./motion";
 import { categories, projects, experience, education, skills } from "./data";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Icônes locales : public/icons/*.svg ---------- */
 
@@ -36,32 +36,6 @@ export function ThemeToggle() {
       {t === "dark" ? "☀" : "☾"}
     </button>
   );
-}
-
-/* ---------- Animations : intro, compteurs, apparitions ---------- */
-export function Motion() {
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      document.querySelectorAll("[data-count]").forEach((el) => {
-        const to = +el.dataset.count, o = { v: 0 };
-        if (calm()) { el.textContent = to; return; }
-        gsap.to(o, { v: to, duration: 1.6, delay: 0.6, ease: "power2.out", onUpdate: () => (el.textContent = Math.round(o.v)) });
-      });
-      ScrollTrigger.create({ start: 40, end: "max", onToggle: (s) => document.querySelector(".top")?.classList.toggle("scrolled", s.isActive) });
-      if (calm()) return;
-      gsap.timeline({ defaults: { ease: "power3.out" } })
-        .from(".top", { y: -30, opacity: 0, duration: 0.6 })
-        .from(".intro > *", { y: 36, opacity: 0, stagger: 0.1, duration: 0.8 }, "-=0.3")
-        .from(".photo", { scale: 0.92, opacity: 0, duration: 0.9 }, "-=0.9");
-      gsap.to(".float", { y: "+=12", duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true, stagger: 0.4 });
-      ScrollTrigger.batch("[data-reveal]", {
-        start: "top 90%", once: true,
-        onEnter: (els) => gsap.fromTo(els, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out" }),
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-  return null;
 }
 
 export function Avatar() {
@@ -143,16 +117,71 @@ function Card({ p }) {
   );
 }
 
+/* ---------- Projets phares : cartes qui s'empilent au défilement ---------- */
+const FEATURED = 4;
+
+function Stack({ list }) {
+  const { t } = useLang();
+  const ref = useRef(null);
+  useEffect(() => {
+    if (calm()) return;
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".fc-slot");
+      cards.forEach((slot, i) => {
+        const next = cards[i + 1];
+        gsap.fromTo(slot.querySelector(".fc-media img"), { scale: 1.18 }, {
+          scale: 1, ease: "none", scrollTrigger: { trigger: slot, start: "top bottom", end: "top 20%", scrub: true },
+        });
+        if (!next) return;
+        const st = { trigger: next, start: "top 85%", end: "top 120px", scrub: true };
+        gsap.to(slot.querySelector(".fc"), { scale: 1 - (cards.length - 1 - i) * 0.03, ease: "none", scrollTrigger: st });
+        gsap.to(slot.querySelector(".fc-shade"), { opacity: 0.55, ease: "none", scrollTrigger: { ...st } });
+      });
+    }, ref);
+    return () => ctx.revert();
+  }, []);
+  return (
+    <div className="stack" ref={ref}>
+      {list.map((p, i) => (
+        <div className="fc-slot" key={p.name} style={{ "--i": i }}>
+          <a className="fc" href={p.url} target="_blank" rel="noopener noreferrer">
+            <div className="fc-info">
+              <span className="fc-top"><b>{String(i + 1).padStart(2, "0")}</b>/{String(list.length).padStart(2, "0")}<em>{t.cats[p.cat]}</em></span>
+              <div>
+                <h3 dir="ltr">{p.name}<i>.</i></h3>
+                <span className="fc-host" dir="ltr">{new URL(p.url).hostname.replace("www.", "")}</span>
+              </div>
+              <span className="fc-go">{t.visit} ↗</span>
+            </div>
+            <div className="fc-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${base}${p.image}`} alt="" loading="lazy" />
+            </div>
+            <span className="fc-shade" />
+          </a>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Work() {
   const { t } = useLang();
   const [cat, setCat] = useState("All");
   const box = useRef(null);
-  const list = projects.filter((p) => cat === "All" || p.cat === cat);
+  const all = cat === "All";
+  const list = all ? projects.slice(FEATURED) : projects.filter((p) => p.cat === cat);
   useEffect(() => {
     if (calm()) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(".pc", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out" });
+      gsap.set(".pc", { opacity: 0 });
+      ScrollTrigger.batch(".pc", {
+        start: "top 94%", once: true,
+        onEnter: (els) => gsap.fromTo(els, { y: 50, opacity: 0, transition: "none" }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity,transition" }),
+      });
     }, box);
+    // la hauteur de la section a changé : on recalcule les déclencheurs plus bas
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, [cat]);
   return (
@@ -162,6 +191,7 @@ export function Work() {
           <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{t.cats[c]}</button>
         ))}
       </div>
+      {all && <Stack list={projects.slice(0, FEATURED)} />}
       <div className="pgrid">{list.map((p) => <Card key={p.name} p={p} />)}</div>
     </div>
   );
@@ -228,7 +258,16 @@ export function Marquee({ names }) {
     const fast = () => gsap.to(tw, { timeScale: 1, duration: 0.4 });
     wrap.addEventListener("pointerenter", slow);
     wrap.addEventListener("pointerleave", fast);
+    // la bande accélère avec la vitesse du défilement
+    const st = ScrollTrigger.create({
+      start: 0, end: "max",
+      onUpdate: (s) => {
+        const v = Math.min(5, Math.abs(s.getVelocity()) / 500);
+        if (v > 1) gsap.timeline({ overwrite: true }).to(tw, { timeScale: v, duration: 0.15, overwrite: true }).to(tw, { timeScale: 1, duration: 0.8 });
+      },
+    });
     return () => {
+      st.kill();
       tw.kill();
       wrap.removeEventListener("pointerenter", slow);
       wrap.removeEventListener("pointerleave", fast);
