@@ -15,6 +15,7 @@ export const services = [
 ];
 
 export const projects = [
+  { name: "Olten Agency", cat: "Web development", url: "https://olten-agency.fr/", image: "/images/works/olten-agency.png" },
   { name: "Carrosse VTC", cat: "WordPress", url: "https://carrossevtc.com/", image: "/images/works/carrosse-vtc.png" },
   { name: "Hacking Company", cat: "WordPress", url: "https://www.hackingcompany.ch/", image: "/images/works/hacking-company.png" },
   { name: "E-sciences Lab", cat: "Web development", url: "https://www.e-sciences-lab.com/", image: "/images/works/e-sciences-lab.png" },

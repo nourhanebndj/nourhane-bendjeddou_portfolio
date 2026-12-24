@@ -117,60 +117,11 @@ function Card({ p }) {
   );
 }
 
-/* ---------- Projets phares : cartes qui s'empilent au défilement ---------- */
-const FEATURED = 4;
-
-function Stack({ list }) {
-  const { t } = useLang();
-  const ref = useRef(null);
-  useEffect(() => {
-    if (calm()) return;
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray(".fc-slot");
-      cards.forEach((slot, i) => {
-        const next = cards[i + 1];
-        gsap.fromTo(slot.querySelector(".fc-media img"), { scale: 1.18 }, {
-          scale: 1, ease: "none", scrollTrigger: { trigger: slot, start: "top bottom", end: "top 20%", scrub: true },
-        });
-        if (!next) return;
-        const st = { trigger: next, start: "top 85%", end: "top 120px", scrub: true };
-        gsap.to(slot.querySelector(".fc"), { scale: 1 - (cards.length - 1 - i) * 0.03, ease: "none", scrollTrigger: st });
-        gsap.to(slot.querySelector(".fc-shade"), { opacity: 0.55, ease: "none", scrollTrigger: { ...st } });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-  return (
-    <div className="stack" ref={ref}>
-      {list.map((p, i) => (
-        <div className="fc-slot" key={p.name} style={{ "--i": i }}>
-          <a className="fc" href={p.url} target="_blank" rel="noopener noreferrer">
-            <div className="fc-info">
-              <span className="fc-top"><b>{String(i + 1).padStart(2, "0")}</b>/{String(list.length).padStart(2, "0")}<em>{t.cats[p.cat]}</em></span>
-              <div>
-                <h3 dir="ltr">{p.name}<i>.</i></h3>
-                <span className="fc-host" dir="ltr">{new URL(p.url).hostname.replace("www.", "")}</span>
-              </div>
-              <span className="fc-go">{t.visit} ↗</span>
-            </div>
-            <div className="fc-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${base}${p.image}`} alt="" loading="lazy" />
-            </div>
-            <span className="fc-shade" />
-          </a>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export function Work() {
   const { t } = useLang();
   const [cat, setCat] = useState("All");
   const box = useRef(null);
-  const all = cat === "All";
-  const list = all ? projects.slice(FEATURED) : projects.filter((p) => p.cat === cat);
+  const list = projects.filter((p) => cat === "All" || p.cat === cat);
   useEffect(() => {
     if (calm()) return;
     const ctx = gsap.context(() => {
@@ -191,7 +142,6 @@ export function Work() {
           <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{t.cats[c]}</button>
         ))}
       </div>
-      {all && <Stack list={projects.slice(0, FEATURED)} />}
       <div className="pgrid">{list.map((p) => <Card key={p.name} p={p} />)}</div>
     </div>
   );

@@ -17,6 +17,7 @@ const intro = new Promise((r) => (openIntro = r));
 /* ---------- Écran de chargement (une fois par visite) ---------- */
 const TECHS = ["WordPress", "Laravel", "Flutter", "Python", "React", "Power BI"];
 const COLS = 7;
+const LOAD = 4.4; // durée du compteur en secondes : augmenter pour ralentir l'ouverture
 
 export function Loader({ name }) {
   const ref = useRef(null);
@@ -36,23 +37,23 @@ export function Loader({ name }) {
       if (txt === shown) return;
       shown = txt;
       word.textContent = txt;
-      gsap.fromTo(word, { yPercent: 100 }, { yPercent: 0, duration: 0.28, ease: "power3.out" });
+      gsap.fromTo(word, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "power3.out" });
     };
     const tl = gsap.timeline()
       .to(o, {
-        v: 100, duration: 1.9, ease: "power1.inOut",
+        v: 100, duration: LOAD, ease: "sine.inOut",
         onUpdate: () => {
           pct.textContent = String(Math.round(o.v)).padStart(3, "0");
           show(o.v > 84 ? name : TECHS[Math.min(TECHS.length - 1, Math.floor(o.v / 14))]);
         },
       })
-      .fromTo(el.querySelector(".ld-line i"), { scaleX: 0 }, { scaleX: 1, duration: 1.9, ease: "power1.inOut" }, 0)
+      .fromTo(el.querySelector(".ld-line i"), { scaleX: 0 }, { scaleX: 1, duration: LOAD, ease: "sine.inOut" }, 0)
       .fromTo(el.querySelectorAll(".ld-cols i"), { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.55, ease: "power4.inOut", stagger: { each: 0.05, from: "center" } }, "+=0.2")
+        { scaleY: 1, duration: 1.1, ease: "power3.inOut", stagger: { each: 0.09, from: "center" } }, "+=0.8")
       .set(el.querySelector(".ld-bg"), { autoAlpha: 0 })
       .add(openIntro)
       .set(el.querySelectorAll(".ld-cols i"), { transformOrigin: "top" })
-      .to(el.querySelectorAll(".ld-cols i"), { scaleY: 0, duration: 0.65, ease: "power4.inOut", stagger: { each: 0.05, from: "center" } })
+      .to(el.querySelectorAll(".ld-cols i"), { scaleY: 0, duration: 1.2, ease: "power3.inOut", stagger: { each: 0.09, from: "center" } })
       .add(done);
     return () => tl.revert();
   }, [name]);
@@ -118,7 +119,7 @@ function cursor() {
     el.classList.add("on");
     x(e.clientX); y(e.clientY);
     const t = e.target instanceof Element ? e.target : null;
-    el.classList.toggle("view", !!t?.closest(".pc,.fc"));
+    el.classList.toggle("view", !!t?.closest(".pc"));
     el.classList.toggle("link", !!t?.closest("a,button"));
   };
   const out = () => el.classList.remove("on");
