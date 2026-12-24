@@ -15,6 +15,7 @@ export const services = [
 ];
 
 export const projects = [
+  { name: "Carrosse VTC", cat: "WordPress", url: "https://carrossevtc.com/", image: "/images/works/carrosse-vtc.png" },
   { name: "Hacking Company", cat: "WordPress", url: "https://www.hackingcompany.ch/", image: "/images/works/hacking-company.png" },
   { name: "E-sciences Lab", cat: "Web development", url: "https://www.e-sciences-lab.com/", image: "/images/works/e-sciences-lab.png" },
   { name: "Live in Qatar", cat: "WordPress", url: "https://www.live-in-qatar.com/en/", image: "/images/works/live-in-qatar.png" },
@@ -40,7 +41,7 @@ export const projects = [
 export const categories = ["All", "WordPress", "Web development", "Applications", "Big Data"];
 
 export const experience = [
-  ["Sep 2025 – now", "Web developer", "Olten Agency, France (remote)", "WordPress and Laravel sites and web apps: theme customization, plugin development and custom back-end solutions, tuned for performance on every device."],
+  ["Sep 2025 – Nov 2026", "Web developer", "Olten Agency, France (remote)", "WordPress and Laravel sites and web apps: theme customization, plugin development and custom back-end solutions, tuned for performance on every device."],
   ["Jan 2024 – now", "Data engineer", "Freelance", "Data analysis in Python (NumPy, Pandas, Seaborn, Matplotlib) and R, SQL querying, and interactive Power BI and Excel dashboards."],
   ["Sep 2023 – now", "App developer", "Freelance", "Flutter and React Native apps, with Bloc for complex state and Provider for dependency injection."],
   ["Jun 2025 – Sep 2025", "WordPress designer", "Awone, France (remote)", "Responsive, secure and scalable WordPress builds with custom themes and plugins."],
